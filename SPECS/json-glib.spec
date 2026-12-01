@@ -2,12 +2,19 @@
 
 Name:		json-glib
 Version:	1.4.4
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Library for JavaScript Object Notation format
 
 License:	LGPLv2+
 URL:		https://wiki.gnome.org/Projects/JsonGlib
 Source0:	http://download.gnome.org/sources/%{name}/1.4/%{name}-%{version}.tar.xz
+
+Patch0:         0001-path-Don-t-accept-a-slice-of-zero.patch
+Patch1:         0002-tests-Check-zero-step-slices.patch
+Patch2:         0001-Fix-JSONPath-slice-handling-for-negative-steps-and-i.patch
+Patch3:         0002-json-path-Reject-double-negatives-in-slice-and-index.patch
+Patch4:         0003-json-path-Allow-omitted-step-value-in-slice-expressi.patch
+Patch5:         0004-json-path-Treat-step-of-0-as-empty-result-instead-of.patch
 
 BuildRequires:	docbook-style-xsl
 BuildRequires:	gettext
@@ -43,7 +50,7 @@ the functionality of the installed json-glib package.
 
 
 %prep
-%setup -q -n %{name}-%{version}
+%autosetup -p1 -n %{name}-%{version}
 
 
 %build
@@ -83,6 +90,10 @@ the functionality of the installed json-glib package.
 
 
 %changelog
+* Tue Nov 24 2026 Matthias Clasen <mclasen@redhat.com> - 1.4.4-2
+- Fix CVE-2026-120194
+- Resolves: RHEL-298208
+
 * Tue Sep 18 2018 Kalev Lember <klember@redhat.com> - 1.4.4-1
 - Update to 1.4.4
 
